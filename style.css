@@ -11,6 +11,17 @@ a:hover {
 	/* Brighter teal on hover */
 }
 
+/* Text links: consistent underline style */
+.right-section a {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
+.right-section a:hover {
+	text-decoration-thickness: 2px;
+}
+
 
 /* General Layout */
 html,
@@ -108,14 +119,6 @@ p {
 	box-sizing: border-box;
 }
 
-.footer-container {
-	width: 100%;
-	text-align: center;
-	padding: 15px 0;
-	/* Slightly less padding */
-	font-size: 0.9em;
-	/* Smaller text */
-}
 
 
 
@@ -233,13 +236,6 @@ p {
 	cursor: pointer;
 }
 
-.link:hover {
-	transform: scale(1.2);
-	filter: brightness(1);
-	/* Brighten on hover */
-	cursor: pointer;
-
-}
 
 /* Right Section Styling */
 .right-section h1,
@@ -398,17 +394,3 @@ h6 {
 			font-size: 0.875rem;
 		}
 	}
-
-.inline-logo-link {
-  display: inline-block;
-  vertical-align: middle;
-  margin: 0 4px;
-  border-radius: 4px;
-  transition: box-shadow 0.2s, background 0.2s;
-}
-.inline-logo {
-  width: 1.75rem;
-  height: 1.75rem;
-  vertical-align: middle;
-  margin-bottom: 0.125rem;
-}

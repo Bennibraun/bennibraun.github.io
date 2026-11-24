@@ -1,26 +1,25 @@
-</script>
-
-<script>
-// Make all links open in new tabs for accessibility and security
-document.addEventListener('DOMContentLoaded', function() {
-	document.querySelectorAll('a').forEach(function(link) {
-		link.setAttribute('target', '_blank');
-		link.setAttribute('rel', 'noopener noreferrer');
-	});
-});
-</script>
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>My Academic Portfolio</title>
+	<title>Ben Braun</title>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Jersey+15&display=swap" rel="stylesheet">
 
 	<link rel="stylesheet" href="style.css">
+
+	<script>
+		// Open external links in new tabs
+		document.addEventListener('DOMContentLoaded', function () {
+			document.querySelectorAll('a[href^="http"]').forEach(function (link) {
+				link.setAttribute('target', '_blank');
+				link.setAttribute('rel', 'noopener noreferrer');
+			});
+		});
+	</script>
 </head>
 
 <body>
@@ -31,28 +30,24 @@ document.addEventListener('DOMContentLoaded', function() {
 				<h1>Ben Braun</h1>
 				<br>
 				<div class="email-box" onclick="copyEmail()">
-					<!-- <a href="mailto:ben.braun-1@colorado.edu" class="email-link">📧</a> -->
 					<span>ben.braun-1@colorado.edu</span>
 					<span class="copied-popup" id="copied-popup">Copied!</span>
 				</div>
 				<p>
-					<a href="https://github.com/Bennibraun" target="_blank">
+					<a href="https://github.com/Bennibraun">
 						<img src="images/github.png" alt="GitHub" class="logo">
 					</a>
-					<a href="https://orcid.org/0009-0009-7930-2610" target="_blank">
+					<a href="https://orcid.org/0009-0009-7930-2610">
 						<img src="images/orcid.png" alt="ORCID" class="logo">
 					</a>
-					<a href="https://scholar.google.com/citations?hl=en&user=7ihGq7IAAAAJ" target="_blank">
+					<a href="https://scholar.google.com/citations?hl=en&user=7ihGq7IAAAAJ">
 						<img src="images/google_scholar.png" alt="Google Scholar" class="logo">
 					</a>
-					<a href="https://bsky.app/profile/ben-braun.bsky.social" target="_blank">
+					<a href="https://bsky.app/profile/ben-braun.bsky.social">
 						<img src="images/bluesky.png" alt="Bluesky" class="logo">
 					</a>
 				</p>
 			</header>
-			<section id="pag33-poster">
-				<h3><a href="Braun_Ben.PAG33_Poster.pdf" target="_blank" rel="noopener noreferrer">PAG33 Poster</a></h3>
-			</section>
 			<section id="cv">
 				<h3><a href="Ben_Braun.CV.pdf" download>Download my CV</a></h3>
 			</section>
@@ -61,99 +56,120 @@ document.addEventListener('DOMContentLoaded', function() {
 			<section id="about">
 				<h2>About Me</h2>
 				<p>
-					I am a PhD student in the <a href="https://www.colorado.edu/cs/"><u>Department of Computer
-							Science</u></a> and <a href="https://www.colorado.edu/certificate/iqbiology/"><u>IQ
-							Biology</u></a> at the University of Colorado Boulder. I
-					work at the intersection of computing and biology with a focus on software for genomics and
-					bioinformatics. I am interested in developing tools to help biologists and clinicians analyze and
-					interpret large-scale biological data.
+					I am a PhD student in the <a href="https://www.colorado.edu/cs/">Department of Computer
+					Science</a> and <a href="https://www.colorado.edu/certificate/iqbiology/">IQ Biology</a> at the
+					University of Colorado Boulder. I work at the intersection of computing and biology with a focus on
+					software for genomics and bioinformatics. I am interested in developing tools to help biologists and
+					clinicians analyze and interpret large-scale biological data.
 				</p>
-				<section id="work">
-					<h2>Current Work</h2>
-					<section id="layer-lab">
-						<h3>The Layer Lab <a class="link" href="https://ryanlayerlab.github.io/layerlab/"
-								target="_blank">↗</a></h3>
-						<p>
-							In <a href="https://github.com/ryanlayer"><u>Ryan Layer</u></a>'s lab, I am working to make population-scale genomics more accessible by leveraging modern sequencing technologies and emerging data structures.
-						</p>
-					<h2>Previous Labs & Work</h2>
-					<section id="chuong-lab">
-						<h3>The Chuong Lab <a class="link" href="https://www.colorado.edu/lab/chuong/"
-								target="_blank">↗</a></h3>
-						<p>
-							I rotated in the Chuong Lab, where I used long-read sequencing to
-							investigate the genomes of honey bees, extending my work in the Layer Lab beyond humans.
-						</p>
-					</section>
-					<section id="olm-lab">
-						<h3>The Olm Lab <a class="link" href="https://www.colorado.edu/lab/olm/" target="_blank">↗</a>
-						</h3>
-						<p>
-							With <a href="https://github.com/MrOlm/"><u>Matt Olm</u></a>'s guidance, I developed <a
-								href="https://github.com/Bennibraun/bifidotyper"><u>Bifidotyper</u></a>, a small
-							bioinformatics tool to help researchers investigate Bifidobacteria in stool sequencing
-							samples.
-						</p>
-					</section>
+			</section>
 
-					<section id="layer-lab">
-						<h3>The Layer Lab <a class="link" href="https://ryanlayerlab.github.io/layerlab/"
-								target="_blank">↗</a></h3>
-						<p>
-							In <a href="https://github.com/ryanlayer"><u>Ryan Layer</u></a>'s lab, I experimented with
-							genome assemblies from long-read sequencing data, demonstrating the potential for
-							reference-free structural variant analyses.
-						</p>
-					</section>
-
-
-					<section id="tothova-lab">
-						<h3>The Tothova Lab <a class="link" href="https://tothovalab.dana-farber.org/"
-								target="_blank">↗</a></h3>
-						<p>
-							I served as the Associate Computational Biologist in Zuzana Tothova's lab at the <a
-								href="https://en.wikipedia.org/wiki/Dana%E2%80%93Farber_Cancer_Institute"><u>Dana-Farber
-									Cancer Institute</u></a> for 2 years. During this time, I handled a wide variety of
-							functional sequencing projects investigating <a
-								href="https://en.wikipedia.org/wiki/Cohesin"><u>cohesin</u></a> mutations in cancer.
-							Several publications related to this work are available:
-						</p>
-						<ul>
-							<li><a href="https://doi.org/10.1038/s41375-024-02347-y">
-									Subunit-specific analysis of
-									cohesin-mutant myeloid malignancies reveals distinct ontogeny and outcomes
-								</a></li>
-							<li><a href="https://doi.org/10.1182/blood-2023-190327">STAG2 loss Induces HSC Programs By
-									Modulating Accessibility of AP-1 Bound Enhancers</a></li>
-						</ul>
-					</section>
+			<section id="work">
+				<h2>Current Work</h2>
+				<section id="layer-lab">
+					<h3>The Layer Lab</h3>
+					<p>
+						In <a href="https://github.com/ryanlayer">Ryan Layer</a>'s lab, I am working to make
+						population-scale genomics more accessible by leveraging modern sequencing technologies and
+						emerging data structures.
+					</p>
 				</section>
+			</section>
+
+			<section id="previous-work">
+				<h2>Previous Labs &amp; Work</h2>
+				<section id="chuong-lab">
+					<h3>The Chuong Lab</h3>
+					<p>
+						I rotated in the Chuong Lab, where I used long-read sequencing to investigate the genomes of
+						honey bees, extending my work in the Layer Lab beyond humans.
+					</p>
+				</section>
+				<section id="olm-lab">
+					<h3>The Olm Lab</h3>
+					<p>
+						With <a href="https://github.com/MrOlm/">Matt Olm</a>'s guidance, I developed
+						<a href="https://github.com/Bennibraun/bifidotyper">Bifidotyper</a>, a small bioinformatics
+						tool to help researchers investigate Bifidobacteria in stool sequencing samples.
+					</p>
+				</section>
+				<section id="layer-lab-rotation">
+					<h3>The Layer Lab (Rotation)</h3>
+					<p>
+						In my rotation with Ryan Layer, I experimented with genome assemblies from long-read sequencing
+						data, demonstrating the potential for reference-free structural variant analyses.
+					</p>
+				</section>
+				<section id="tothova-lab">
+					<h3>The Tothova Lab</h3>
+					<p>
+						From 2022 to 2024, I was the Associate Computational Biologist in Zuzana Tothova's lab at the
+						Dana-Farber Cancer Institute, where I led the lab's computational biology work. I handled a wide
+						variety of functional sequencing projects studying STAG2-mutant acute myeloid leukemia,
+						investigating cohesin malfunction, transposable elements, and R-loop dysregulation in cancer.
+					</p>
+				</section>
+				<section id="clemson">
+					<h3>Clemson University</h3>
+					<p>
+						I earned my B.S. in Computer Science at Clemson University, with minors in Biological Sciences
+						and Genetics. As an undergraduate research assistant in the Department of Electrical
+						Engineering, I led a project characterizing and classifying individual cells with a microwave
+						flow cytometer, combining dielectric and morphological measurements with machine learning. I
+						also built Python pipelines for data normalization, feature selection, and model validation.
+					</p>
+				</section>
+			</section>
+
+			<section id="publications">
+				<h2>Publications</h2>
+				<ul>
+					<li>
+						<a href="https://doi.org/10.1109/JSEN.2025.3551914">Supervised Machine Learning for Cell
+						Classification in Microwave Flow Cytometers</a>. <em>IEEE Sensors Journal</em>, 2025.
+					</li>
+					<li>
+						<a href="https://doi.org/10.1038/s41375-024-02347-y">Subunit-Specific Analysis of
+						Cohesin-Mutant Myeloid Malignancies Reveals Distinct Ontogeny and Outcomes</a>.
+						<em>Leukemia</em>, 2024.
+					</li>
+					<li>
+						<a href="https://doi.org/10.1182/blood-2023-190327">STAG2 Loss Induces HSC Programs By
+						Modulating Accessibility of AP-1 Bound Enhancers</a>. <em>Blood</em>, 2023.
+					</li>
+					<li>
+						<a href="https://doi.org/10.1109/JERM.2022.3201698">Spectroscopic Analysis of Candida Species,
+						Viability, and Antifungal Drug Effects With a Microwave Flow Cytometer</a>. <em>IEEE Journal of
+						Electromagnetics, RF and Microwaves in Medicine and Biology</em>, 2022.
+					</li>
+				</ul>
+			</section>
+
+			<section id="awards">
+				<h2>Fellowships &amp; Awards</h2>
+				<ul>
+					<li>T32 Predoctoral Program in Biological Data Science, NIH &amp; BioFrontiers Institute (2025&ndash;2027)</li>
+					<li>Early Career Development Fellowship, School of Computing, CU Boulder (2025)</li>
+					<li>Olke C. Uhlenbeck Graduate Fellowship, BioFrontiers Institute (2024&ndash;2025)</li>
+					<li>Integrated Data Science Fellowship, BioFrontiers Institute, NSF &amp; NRT (2024&ndash;2025)</li>
+					<li>Palmetto Fellows Scholarship, State of South Carolina (2018&ndash;2022)</li>
+				</ul>
+			</section>
+
 			<section id="personal">
 				<h2>Outside the Lab</h2>
 				<p>
-					When I'm not crashing supercomputers or generating bugs, you can find me working on problems at the bouldering gym, hiking in the Rockies, or getting lost in a really good book.
-					<br>
-					If you're outdoorsy, add me on Strava: <a href="https://www.strava.com/athletes/167705600" class="inline-logo-link" target="_blank" aria-label="Strava">
-      <img src="images/strava.png" alt="Strava" class="logo inline-logo">
-    </a>
-	<br>
-          And if you're a fellow bookworm, you can find me on Storygraph: <a href="https://app.thestorygraph.com/profile/benb" class="inline-logo-link" target="_blank" aria-label="Storygraph">
-      <img src="images/storygraph.png" alt="Storygraph" class="logo inline-logo">
-    </a>
+					When I'm not crashing supercomputers or generating bugs, you can find me working on problems at the
+					bouldering gym, hiking in the Rockies, or getting lost in a really good book.
+				</p>
 			</section>
-
 		</div>
-	</div>
-
-	<div class="footer-container">
-		<span><a href="https://github.com/Bennibraun/bennibraun.github.io" target="_blank">This Website's Code</a> • <a
-				href="https://en.wikipedia.org/wiki/Conway's_Game_of_Life" target="_blank">Conway's Game of
-				Life</a></span>
 	</div>
 
 	<canvas id="game-of-life"></canvas>
 
 </body>
+
 
 <script>
 	function copyEmail() {
