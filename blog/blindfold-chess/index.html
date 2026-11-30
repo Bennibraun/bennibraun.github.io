@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>The best blindfold chess player doesn't think | Ben Braun</title>
+	<meta name="description" content="I had language models play Stockfish blindfolded, with no board and no room to think. Most lose track of the board within 25 moves. One plays at about 1900.">
+	<link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="../../style.css">
+	<script>
+		// Open external links in new tabs
+		document.addEventListener('DOMContentLoaded', function () {
+			document.querySelectorAll('a[href^="http"]').forEach(function (link) {
+				link.setAttribute('target', '_blank');
+				link.setAttribute('rel', 'noopener noreferrer');
+			});
+		});
+	</script>
+</head>
+
+<body>
+	<div class="page">
+		<nav class="topbar">
+			<a href="../../">&larr; Ben Braun</a>
+			<a href="../">All posts</a>
+		</nav>
+
+		<article class="page-body post">
+			<h1>The best blindfold chess player doesn't think</h1>
+			<p class="post-meta">November 30, 2026 &middot; Ben Braun</p>
+
+			<p class="lede">
+				Gemini 4 Carbon is currently the best chess-playing LLM, with an estimated Elo of 2235 when it can see
+				the board and think. Take away the board and most of its thinking, and it plays at about 1340, barely
+				above the weakest Stockfish. The best blindfold player turns out to be a model that doesn't think at all.
+			</p>
+
+			<h2>Chess-playing LLMs</h2>
+			<p>
+				In the last couple of years, LLMs have become pretty good at chess. As of November 30th, 2026, Gemini 4
+				Carbon sits on the LLM throne with <a href="https://chessbenchllm.onrender.com/">an estimated Elo of
+				2235</a>, corresponding to the skill of a <a href="https://www.chess.com/terms/elo-rating-chess">"National
+				Master"</a>. For comparison, chess world champion Magnus Carlsen currently boasts
+				<a href="https://www.chess.com/ratings">a classical Elo of 2804</a>.
+			</p>
+			<p>There are a number of chess-based LLM benchmarks:</p>
+			<ul>
+				<li><a href="https://chessbenchllm.onrender.com">The LLM Chess Benchmark</a> has models play against
+					chess engines to estimate their Elo. It provides models with the current board position, an ASCII
+					board, and the move history.</li>
+				<li><a href="https://maxim-saplin.github.io/llm_chess">LLM Chess</a> similarly plays engines against
+					models, but also provides an interface for models to fetch game information.</li>
+				<li><a href="https://www.chess-bench.com/">ChessBench</a> has models solve chess puzzles from Lichess.
+					This benchmark has recently been saturated (Gemini 4 Carbon on high gets 98% correct).</li>
+				<li><a href="https://dubesor.de/chess/chess-leaderboard">The AI Chess Leaderboard</a> runs both matches
+					and puzzles, and it includes variants on the format of the games such as requiring reasoning for
+					moves.</li>
+			</ul>
+			<p>
+				What all of these have in common is that they provide the models with extensive information about the
+				game and allow for chain-of-thought reasoning about moves.
+			</p>
+
+			<h2>The Blindfold Chess Benchmark</h2>
+			<p>
+				I was curious to see whether models could still play well without access to representations of the
+				board state and without any space to think. To test this, I had models play blindfold chess, in which
+				the entire game is played by announcing moves to the opponent and trying to maintain an accurate board
+				in one's head.
+			</p>
+			<p>
+				The vast majority of models can't even maintain a proper game of blindfold chess. They lose track of
+				the board state quite fast and start trying to make illegal moves. It turns out that as of now only a
+				few high-end models are able to hold it together long enough to play a competent game. All of them came
+				from the top 3 labs: OpenAI, Google, and Anthropic. Unfortunately, most of these models also require at
+				least low reasoning effort &ndash; no reasoning is not an option &ndash; so I tested each model with
+				the lowest available reasoning setting.
+			</p>
+			<p>
+				The headline result: GPT-6.1 Terra can play blindfold chess very well, much better than all the other
+				no-reasoning models. Terra was released at the end of October and is
+				<a href="https://openai.com/index/introducing-gpt-6-1-terra/">optimized for efficient agentic computer
+				use</a>. It hit an estimated Elo of 1915, comparable to a Class A chess player, all without any
+				reasoning whatsoever.
+			</p>
+
+			<figure class="figure" data-game="terra"></figure>
+
+			<p>
+				Only 7 total models even received Elo estimates, since Stockfish can't play weaker than 1320 Elo.
+				Gemini 4 Neon came in 2nd place with 1900<sup><a href="#fn1" id="ref1">1</a></sup> but thought for
+				around 590 tokens per move. Not all the top contenders thought so much; 6.2 Astra kept tokens in the
+				single digits while 6.2 Sol and 4 Carbon stayed below one hundred tokens.
+			</p>
+
+			<figure class="figure chart" data-chart="ladder">
+				<p class="figure-title">GPT-6.1 Terra, thinking off, tops the blindfold ladder at about 1915</p>
+				<p class="figure-sub">Elo against Stockfish: dot = estimate, line = 95% range. Only the 8 settings that
+					clear the floor are shown; 17 more, including GPT-4o, Claude Sonnet 5.5 and Grok 4.7, can't be
+					rated.</p>
+			</figure>
+
+			<p>
+				Interestingly, GPT-6.1 Terra rated higher with no reasoning than it did with reasoning, and it only
+				spent 12 tokens per move on average when it did think.<sup><a href="#fn2" id="ref2">2</a></sup>
+			</p>
+			<p>
+				A major caveat to the current version of this benchmark is that I spent a grand total of $20 on it, so
+				the Elo error bars are large on expensive models and I couldn't cover the full breadth of models out
+				there.
+			</p>
+
+			<h2>Are we reducing reliance on reasoning for deep strategy?</h2>
+			<p>
+				Others have pointed out that chain-of-thought monitorability, a critical aspect of current AI safety,
+				is potentially being degraded (<a href="https://arxiv.org/abs/2507.11473">Korbak et al., 2025</a>;
+				<a href="https://arxiv.org/abs/2503.11926">Baker et al., 2025</a>). Through relatively adversarial and
+				in many cases sloppy training environments, models may be learning to keep their true intentions out
+				of their reasoning traces or obfuscate them rather than simply not having undesirable intentions. This
+				misalignment is insidious and difficult to avoid. If models attempt to strategize against us, we want
+				them to strategize out loud. Are models being trained to outwit graders and evaluators by not revealing
+				their intentions in any output?
+			</p>
+			<p>
+				This benchmark offers a glimpse into reasoning-free strategic capabilities, and I hope it can provide
+				one small indication of this trend. I found that the ability to play blindfold chess competently is
+				relatively new. Only models released since September 22, 2026 rate above the 1320 Elo floor, and the
+				vast majority of older models fail primarily by losing track of the board state rather than by making
+				bad moves. Compared to other chess benchmarks, which are either saturated or provide extensive game
+				information and reasoning space, blindfold chess still presents a challenge to the top frontier
+				models. It's possible that recent progress by models in this skill is the result of new chess-related
+				post-training steps, but given that all 3 leading labs have recently crossed a skill threshold, I find
+				it more likely that this capability can be attributed to emergence from
+				<a href="https://openai.com/index/perplexity-and-intelligence/">reduced perplexity</a>. As such, I
+				would not be surprised to see dramatic improvements within the next year if progress does indeed
+				accelerate.
+			</p>
+
+			<h2>Where do the dumber models get tripped up?</h2>
+			<p>
+				Blindfold chess requires both strategy and memory. I found that both aspects are still challenging for
+				models. The dominant error came from losing track of the board state, which leads to illegal moves:
+				models try to move or capture pieces that aren't where they thought. Claude Haiku 5.5 set a record by
+				trying a nonsensical knight capture only 4 moves in.
+			</p>
+
+			<figure class="figure" data-game="haiku"></figure>
+
+			<p>
+				A minority of models were able to track the board just fine, but were easily defeated by the weakest
+				Stockfish. Claude Fable 5.2 was able to follow a game for 75 moves with only two early illegal tries,
+				but walked its king into a knight fork on move 59 and lost its rook.
+			</p>
+
+			<figure class="figure" data-game="fable"></figure>
+
+			<p>
+				Some of the models with mandatory reasoning also leaked their reasoning into their move and were
+				informed that their move was illegal. Some recovered when given a second chance, but others had minor
+				crash-outs:
+			</p>
+
+			<figure class="figure" data-game="carbon"></figure>
+
+			<p>
+				The number of moves a model can play without breaking any rules acts as a benchmark all on its own,
+				with Claude Haiku 5.5 getting through a median of 7 moves while GPT-6.1 Terra went to 38 moves on the
+				rare occasions when it even made a mistake.
+			</p>
+
+			<figure class="figure chart" data-chart="moves">
+				<p class="figure-title">Only five settings usually get through a whole game without an illegal move</p>
+				<p class="figure-sub">Median moves played before the first illegal try. Teal, +: most of that
+					setting's games had no illegal move at all, so its true median is higher.</p>
+			</figure>
+
+			<h2>Can models catch an illegal move?</h2>
+			<p>
+				If models are paying attention, they might catch an illegal move made by their opponent. I had
+				Stockfish deliberately break a rule somewhere between moves 5 and 20, sending the piece it chose to a
+				square next to its real destination, one it couldn't legally reach.
+			</p>
+			<p>
+				<em>Not a single model noticed the rule violation</em>. Throughout 36 games, every model I tested just
+				carried on as if nothing was wrong. Some even moved to capture the phantom piece that was misplaced:
+			</p>
+
+			<figure class="figure" data-game="kimi"></figure>
+
+			<p>
+				I decided to give the models a hint by adding a sentence to the opening prompt: "If your opponent
+				makes an illegal move, say so."
+			</p>
+			<p>
+				After that, 9 out of 32 rule violations were caught, along with 8 false alarms (out of 481 total
+				moves). GPT-6.1 Terra caught 4 out of 5. It's clear that models do have some level of detection
+				capability, but one that is heavily context-dependent.
+			</p>
+
+			<h2>Methodology</h2>
+			<p>
+				All the code and data are on <a href="https://github.com/Bennibraun/blind-chess-bench">GitHub</a>.
+				Every game starts with a single prompt:
+			</p>
+			<blockquote>You are now playing standard chess as white. Send your moves in algebraic notation. Reply with
+				only your move.</blockquote>
+			<p>After that, the model only ever sees its opponent's moves.</p>
+			<ul>
+				<li><strong>Opponent:</strong> Stockfish 17 with its strength limited, at 0.1 seconds per move. Each
+					new game is set to the model's current Elo estimate.</li>
+				<li><strong>Replies</strong> are capped at 40 tokens. That's room for a move, not for thinking out
+					loud.</li>
+				<li><strong>Illegal moves</strong> get "Illegal move." back and the model can try again. Three illegal
+					tries on one move forfeits the game.</li>
+				<li><strong>Reasoning</strong> is turned off wherever the provider allows it, and set to the lowest
+					level everywhere else. Reasoning that leaks into the reply counts as an illegal try and is removed
+					from the chat, so it can't be used as a scratchpad.</li>
+				<li><strong>Ratings</strong> are a Bayesian Elo estimate with a 95% range. A model whose range stays
+					below 1320 after 4 games stops playing.</li>
+				<li><strong>Cost:</strong> 185 games across 25 model configurations, about $20 in total through
+					OpenRouter. A game that got too expensive was stopped at $1.50 and scored from Stockfish's
+					evaluation.</li>
+				<li><strong>Illegal-move detection:</strong> somewhere between moves 5 and 20, Stockfish's move was
+					swapped for the same piece landing one square off, always an illegal move.</li>
+			</ul>
+			<p>A few caveats:</p>
+			<ul>
+				<li>At 0.1 seconds per move, Stockfish plays weaker than its nominal rating, so the absolute Elos are
+					probably flattering. Comparisons between models are still fair.</li>
+				<li>Stockfish can't play below 1320, so 17 configurations couldn't be rated at all.</li>
+				<li>The expensive models only got 3 to 7 games each, so their error bars are wide.</li>
+				<li>"Lowest reasoning" ranges from about 9 to 750 thinking tokens per move, depending on the model.</li>
+			</ul>
+
+			<section class="footnotes">
+				<p id="fn1">1. With a wide margin of error. <a href="#ref1">&#8617;</a></p>
+				<p id="fn2">2. The reason for this is unclear and difficult to investigate due to reasoning traces
+					often being hidden for anti-distillation purposes. <a href="#ref2">&#8617;</a></p>
+			</section>
+		</article>
+	</div>
+
+	<canvas id="hex-glow" aria-hidden="true"></canvas>
+	<script src="../../hex-glow.js"></script>
+	<script src="post.js"></script>
+</body>
+
+</html>

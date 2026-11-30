@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Blog | Ben Braun</title>
+	<meta name="description" content="Writing by Ben Braun.">
+	<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+	<div class="page">
+		<nav class="topbar">
+			<a href="../">&larr; Ben Braun</a>
+		</nav>
+
+		<main class="page-body">
+			<h1>Blog</h1>
+			<p class="post-meta">Notes on experiments, mostly about AI and biology.</p>
+
+			<a href="blindfold-chess/" class="post-card">
+				<span class="post-card-title">The best blindfold chess player doesn't think</span>
+				<span class="post-card-meta">November 30, 2026 &middot; LLMs, chess, AI safety</span>
+				<span class="post-card-summary">I had language models play Stockfish blindfolded, with no board and no
+					room to think. Most lose track of the board within 25 moves. One plays at about 1900.</span>
+			</a>
+		</main>
+	</div>
+
+	<canvas id="hex-glow" aria-hidden="true"></canvas>
+	<script src="../hex-glow.js"></script>
+</body>
+
+</html>
