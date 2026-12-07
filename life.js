@@ -1,4 +1,4 @@
-// Conway's Game of Life background: random soup on load, cursor draws live cells.
+// Conway's Game of Life background: a few scattered clusters on load, cursor draws live cells.
 // Newborn cells flash bright and settle to teal as they age; dead cells leave fading trails.
 (function () {
 	const canvas = document.getElementById('game-of-life');
@@ -6,7 +6,9 @@
 
 	const CELL = 10;             // cell size in CSS pixels
 	const STEP_MS = 100;         // time between generations
-	const DENSITY = 0.22;        // fraction of cells alive at start
+	const CLUSTER_AREA = 160000; // one starting cluster per this many square CSS pixels
+	const CLUSTER_RADIUS = [3, 7]; // cluster radius range, in cells
+	const CLUSTER_DENSITY = 0.45; // fraction of cells alive inside a cluster
 	const TRAIL_HALF_LIFE = 80;  // ms for a dead cell's glow to halve
 	const LEVELS = 16;           // brightness buckets (one fillStyle per bucket)
 	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -54,15 +56,38 @@
 					// Keep existing cells
 					const j = x * rows + y;
 					g[i] = grid[j]; a[i] = age[j]; h[i] = heat[j];
-				} else if (Math.random() < DENSITY) {
-					// Seed newly exposed area randomly
-					g[i] = 1; a[i] = 10; h[i] = 0.6;
 				}
 			}
 		}
+		const oldCols = cols, oldRows = rows;
 		cols = newCols; rows = newRows;
 		grid = g; age = a; heat = h;
 		next = new Uint8Array(n);
+		seedClusters(oldCols, oldRows);
+	}
+
+	// Scatter a few round blobs of live cells over the area not covered by the old
+	// grid (the whole screen on first load), so the page starts calm, not as noise.
+	function seedClusters(oldCols, oldRows) {
+		const newCells = cols * rows - Math.min(cols, oldCols) * Math.min(rows, oldRows);
+		const count = Math.round(newCells * CELL * CELL / CLUSTER_AREA);
+		for (let k = 0, tries = 0; k < count && tries < count * 50; tries++) {
+			const cx = Math.floor(Math.random() * cols), cy = Math.floor(Math.random() * rows);
+			if (cx < oldCols && cy < oldRows) continue;   // keep clusters in the new area
+			k++;
+			const r = CLUSTER_RADIUS[0] + Math.random() * (CLUSTER_RADIUS[1] - CLUSTER_RADIUS[0]);
+			for (let dx = -Math.ceil(r); dx <= r; dx++) {
+				for (let dy = -Math.ceil(r); dy <= r; dy++) {
+					const x = cx + dx, y = cy + dy;
+					if (x < 0 || y < 0 || x >= cols || y >= rows) continue;
+					// denser in the middle, thinning toward the edge
+					const d = Math.hypot(dx, dy) / r;
+					if (d > 1 || Math.random() > CLUSTER_DENSITY * (1.3 - d)) continue;
+					const i = x * rows + y;
+					grid[i] = 1; age[i] = 10; heat[i] = 0;   // heat 0: fade in rather than flash
+				}
+			}
+		}
 	}
 
 	// One generation on a wrapping (toroidal) grid
